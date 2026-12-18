@@ -18,7 +18,12 @@ type Context = {
   domain: string;
 };
 
+const assumeYes = process.argv
+  .slice(2)
+  .some((a) => a === "-y" || a === "--yes");
+
 async function confirmAction(message: string): Promise<void> {
+  if (assumeYes) return;
   const readline = createInterface({ input: stdin, output: stdout });
   const answer = await readline.question(`${message} (y/n) `);
   readline.close();
@@ -50,8 +55,8 @@ async function handleMxRecords(ctx: Context) {
 
   // Implied: name = @
   const mxRecords: [string, number, boolean][] = [
-    ["in1-smtp.messagingengine.com", 10, false],
-    ["in2-smtp.messagingengine.com", 20, false],
+    ["us1-smtp.messagingengine.com", 10, false],
+    ["us2-smtp.messagingengine.com", 20, false],
   ];
 
   // Update or delete existing records
@@ -64,7 +69,9 @@ async function handleMxRecords(ctx: Context) {
     // Delete the record if it doesn't match any of the required records
     if (matchIndex === -1) {
       console.log(`[DELETE] MX ${record.name} -> ${record.content}`);
-      await confirmAction(`Delete MX record ${record.name} -> ${record.content}?`);
+      await confirmAction(
+        `Delete MX record ${record.name} -> ${record.content}?`,
+      );
       await cloudflare.dns.records.delete(record.id!, {
         zone_id: targetZone,
       });
