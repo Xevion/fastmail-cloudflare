@@ -1,14 +1,14 @@
 # fastmail-cloudflare
 
-Points a Cloudflare-managed domain's mail DNS at Fastmail: MX, DKIM and SPF, plus optional DMARC, client auto-discovery and webmail records. It works out what the zone needs, shows the plan, applies it in a single atomic batch, then checks the result against Cloudflare's own nameservers.
+Points a Cloudflare-managed domain's mail DNS at Fastmail. It compares the zone with what Fastmail needs, shows the plan, applies it as one atomic batch, then checks the result against Cloudflare's nameservers.
 
 > [!WARNING]
-> Not officially supported by Fastmail. It replaces the zone's apex MX records and SPF record, so read the plan before confirming.
+> Not officially supported by Fastmail. It replaces the zone's apex MX and SPF records, so read the plan before confirming.
 
 ## Requirements
 
 - [Bun](https://bun.sh)
-- A Cloudflare API token with `DNS Settings: Edit` on the zone ([create one](https://dash.cloudflare.com/profile/api-tokens))
+- A Cloudflare API token with `Zone > DNS > Edit` and `Zone > Zone > Read` ([create one](https://dash.cloudflare.com/profile/api-tokens))
 - The domain, already managed by Cloudflare
 
 ## Setup
@@ -28,7 +28,7 @@ bun run start example.com          # skip the zone picker
 bun run start example.com --mx us --dmarc none --srv --dry-run
 ```
 
-Every prompt has a flag, so it also runs unattended: pass `--mx` and `--yes` (or `--dry-run`). See `bun run start --help` for all of them.
+Every prompt has a flag. Outside a terminal, pass the domain, `--mx`, and either `--yes` or `--dry-run`. See `bun run start --help` for all options.
 
 ### MX servers
 
@@ -51,6 +51,8 @@ The domain's setup page in Fastmail shows which hosts it expects for your accoun
 | `_dmarc` TXT                                | `--dmarc <none\|quarantine\|reject>` |
 | Client auto-discovery SRV                   | `--srv`                              |
 | `mail.<domain>` CNAME                       | `--webmail`                          |
+
+`--dmarc-rua <address>` sets where DMARC aggregate reports go.
 
 Only apex MX and SPF records, and records at the exact names above, are ever changed. Subdomain MX records and unrelated TXT records are left alone.
 
