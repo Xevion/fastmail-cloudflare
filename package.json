@@ -1,18 +1,22 @@
 {
   "name": "fastmail-cloudflare",
   "version": "0.0.1",
-  "description": "Rapidly onboard a new Cloudflare-managed domain with FastMail ",
+  "description": "Onboard a Cloudflare-managed domain to Fastmail mail in one run",
   "scripts": {
-    "start": "tsx src/index.ts"
+    "start": "bun run src/index.ts",
+    "check": "tsc --noEmit",
+    "test": "bun test",
+    "format": "prettier --write ."
   },
   "dependencies": {
-    "cloudflare": "^3.5.0",
-    "dotenv": "^16.4.5",
-    "iter-ops": "^3.5.0",
-    "prettier": "^3.3.3"
+    "@clack/prompts": "^1.9.0",
+    "cloudflare": "^7.5.0"
   },
   "devDependencies": {
-    "@types/node": "^22.7.5",
-    "tsx": "^4.19.1"
-  }
+    "@types/bun": "^1.4.5",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2"
+  },
+  "type": "module",
+  "private": true
 }

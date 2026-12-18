@@ -1,5 +1,4 @@
 import Cloudflare from "cloudflare";
-import "dotenv/config";
 import { exit, stdin, stdout } from "node:process";
 import { createInterface } from "node:readline/promises";
 const packageJson = require("../package.json");
