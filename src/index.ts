@@ -25,6 +25,10 @@ async function confirmAction(message: string): Promise<void> {
   if (answer.toLowerCase() !== "y") exit(0);
 }
 
+function unquote(value: string): string {
+  return value.replace(/^"|"$/g, "");
+}
+
 async function list(
   params: Cloudflare.DNS.RecordListParams,
   options?: Cloudflare.RequestOptions,
@@ -60,6 +64,7 @@ async function handleMxRecords(ctx: Context) {
     // Delete the record if it doesn't match any of the required records
     if (matchIndex === -1) {
       console.log(`[DELETE] MX ${record.name} -> ${record.content}`);
+      await confirmAction(`Delete MX record ${record.name} -> ${record.content}?`);
       await cloudflare.dns.records.delete(record.id!, {
         zone_id: targetZone,
       });
@@ -142,6 +147,7 @@ async function handleCnameRecords(ctx: Context) {
             ? `${recordExists.comment}, Updated by ${commentTag}`
             : `Updated by ${commentTag}`,
       });
+      continue;
     }
 
     // Create new record
@@ -171,7 +177,7 @@ async function handleSpfRecords() {
 
   // Check if the SPF record already exists
   for await (const record of existingRecords) {
-    if (record.content === spfRecord) {
+    if (unquote(record.content as string) === spfRecord) {
       recordAlreadyExists = true;
       break;
     }
@@ -180,7 +186,7 @@ async function handleSpfRecords() {
   // If record was not found, delete all existing SPF records
   if (!recordAlreadyExists) {
     for await (const record of existingRecords) {
-      if ((record.content as string).startsWith("v=spf1")) {
+      if (unquote(record.content as string).startsWith("v=spf1")) {
         console.log(`[DELETE] SPF @ -> ${record.content}`);
 
         // Confirm with user
