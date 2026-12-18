@@ -10,7 +10,9 @@
   },
   "dependencies": {
     "@clack/prompts": "^1.9.0",
-    "cloudflare": "^7.5.0"
+    "@commander-js/extra-typings": "^15.1.0",
+    "cloudflare": "^7.5.0",
+    "commander": "^15.1.0"
   },
   "devDependencies": {
     "@types/bun": "^1.4.5",
@@ -18,5 +20,8 @@
     "typescript": "^7.1.2"
   },
   "type": "module",
-  "private": true
+  "private": true,
+  "bin": {
+    "fastmail-cloudflare": "src/index.ts"
+  }
 }
