@@ -1,6 +1,6 @@
 {
   "name": "fastmail-cloudflare",
-  "version": "0.0.1",
+  "version": "0.1.0",
   "description": "Onboard a Cloudflare-managed domain to Fastmail mail in one run",
   "scripts": {
     "start": "bun run src/index.ts",
